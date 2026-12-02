@@ -1,0 +1,167 @@
+{
+  "spec": "宏观设计.md",
+  "items": [
+    {
+      "id": "AC-01",
+      "step": "业务步骤 1",
+      "redline": "红线-01",
+      "file": "ingest.py",
+      "summary": "目录为空、图片损坏或混入非图片：扫完全批一次性报全错并拦停",
+      "verify_cmd": "uv run pytest tests/test_ingest.py::test_redline_01_blocks_empty_corrupt_and_non_image_with_full_batch_report",
+      "passes": true
+    },
+    {
+      "id": "AC-02",
+      "step": "业务步骤 1",
+      "redline": "红线-02",
+      "file": "ingest.py",
+      "summary": "视角阵列缺角、少张、重复或不成完整矩形：拦停并报场景与缺失位",
+      "verify_cmd": "uv run pytest tests/test_ingest.py::test_redline_02_blocks_missing_duplicate_and_non_rectangular_grids",
+      "passes": true
+    },
+    {
+      "id": "AC-03",
+      "step": "业务步骤 1",
+      "redline": "红线-03",
+      "file": "ingest.py",
+      "summary": "同场景视角宽高不一或黑白彩色混杂：拦停并定位问题图片",
+      "verify_cmd": "uv run pytest tests/test_ingest.py::test_redline_03_blocks_inconsistent_dimensions_and_mixed_color_modes",
+      "passes": true
+    },
+    {
+      "id": "AC-04",
+      "step": "业务步骤 1",
+      "redline": "红线-04",
+      "file": "ingest.py",
+      "summary": "文件名无法解析行列位置与中心视角：拦停提示核对命名，不硬猜",
+      "verify_cmd": "uv run pytest tests/test_ingest.py::test_redline_04_blocks_unparseable_and_order_guessing_filenames",
+      "passes": true
+    },
+    {
+      "id": "AC-05",
+      "step": "业务步骤 2",
+      "redline": "红线-05",
+      "file": "center_annotator.py",
+      "summary": "大模型加载失败、显存不足或推理报错：立即拦停说明原因",
+      "verify_cmd": "uv run pytest tests/test_center_annotator.py::test_redline_05_blocks_model_load_oom_and_inference_errors",
+      "passes": true
+    },
+    {
+      "id": "AC-06",
+      "step": "业务步骤 3",
+      "redline": "红线-06",
+      "file": "center_annotator.py",
+      "summary": "中心掩码全黑、近全白、碎裂或深度模糊：强制判低置信度转待修",
+      "verify_cmd": "uv run pytest tests/test_center_annotator.py::test_redline_06_routes_black_white_fragmented_and_blurry_depth_to_review",
+      "passes": true
+    },
+    {
+      "id": "AC-07",
+      "step": "业务步骤 3",
+      "redline": "红线-07",
+      "file": "center_annotator.py",
+      "summary": "自动初审本身异常或无法可靠判断：保守转人工，绝不默认放行",
+      "verify_cmd": "uv run pytest tests/test_center_annotator.py::test_redline_07_conservatively_routes_screening_failures_to_review",
+      "passes": true
+    },
+    {
+      "id": "AC-08",
+      "step": "业务步骤 5",
+      "redline": "红线-08",
+      "file": "review_handoff.py",
+      "summary": "待修清单存在未保存或误删全黑：拦停列出出错场景要求补改",
+      "verify_cmd": "uv run pytest tests/test_review_handoff.py::test_redline_08_blocks_unsaved_missing_and_emptied_reviews",
+      "passes": true
+    },
+    {
+      "id": "AC-09",
+      "step": "业务步骤 5",
+      "redline": "红线-09",
+      "file": "review_handoff.py",
+      "summary": "人工回传标注尺寸同原图不符或有多余标签：仅指出出错张数并拦停",
+      "verify_cmd": "uv run pytest tests/test_review_handoff.py::test_redline_09_blocks_wrong_dimensions_and_unexpected_labels_precisely",
+      "passes": true
+    },
+    {
+      "id": "AC-10",
+      "step": "业务步骤 4",
+      "redline": "红线-10",
+      "file": "review_handoff.py",
+      "summary": "待人工微调清单严禁混入非中心视角：仅限正中心视角打包",
+      "verify_cmd": "uv run pytest tests/test_review_handoff.py::test_redline_10_forbids_non_center_views_in_review_queue",
+      "passes": true
+    },
+    {
+      "id": "AC-11",
+      "step": "业务步骤 7",
+      "redline": "红线-11",
+      "file": "qa_exporter.py",
+      "summary": "任意视角生成非二值图（灰边、透明或彩色通道）：终检判非法并拦截导出",
+      "verify_cmd": "uv run pytest tests/test_qa_exporter.py::test_redline_11_blocks_non_binary_gray_rgba_and_rgb_masks",
+      "passes": true
+    },
+    {
+      "id": "AC-12",
+      "step": "业务步骤 7",
+      "redline": "红线-12",
+      "file": "qa_exporter.py",
+      "summary": "任意视角像素散乱、孤立碎点过多或宽高不符：隔离该场景并在总报告标红",
+      "verify_cmd": "uv run pytest tests/test_qa_exporter.py::test_redline_12_isolates_noisy_speckles_and_wrong_dimensions",
+      "passes": true
+    },
+    {
+      "id": "AC-13",
+      "step": "业务步骤 7",
+      "redline": "红线-13",
+      "file": "qa_exporter.py",
+      "summary": "扩散后相邻视角面积突变、位置跳变或边缘失靶：隔离该场景并标红",
+      "verify_cmd": "uv run pytest tests/test_qa_exporter.py::test_redline_13_isolates_area_jump_position_jump_and_edge_loss",
+      "passes": true
+    },
+    {
+      "id": "AC-14",
+      "step": "业务步骤 7",
+      "redline": "红线-14",
+      "file": "qa_exporter.py",
+      "summary": "目标输出目录已有旧版成品掩码：默认拦停覆盖，人工确认后再写入",
+      "verify_cmd": "uv run pytest tests/test_qa_exporter.py::test_redline_14_blocks_overwrite_unless_explicitly_confirmed",
+      "passes": true
+    },
+    {
+      "id": "AC-15",
+      "step": "业务步骤 8",
+      "redline": "红线-15",
+      "file": "qa_exporter.py",
+      "summary": "单场景导出张数不足或存在空文件：撤销合格标记并记入质检总报告",
+      "verify_cmd": "uv run pytest tests/test_qa_exporter.py::test_redline_15_revokes_qualification_on_short_export_or_empty_file",
+      "passes": true
+    },
+    {
+      "id": "AC-16",
+      "step": "业务步骤 1-8",
+      "redline": null,
+      "file": "pipeline.py",
+      "summary": "全批高置信度中心视角零暂停自动贯通全流程",
+      "verify_cmd": "uv run pytest tests/test_pipeline.py::test_ac16_all_high_confidence_runs_end_to_end_without_pause",
+      "passes": true
+    },
+    {
+      "id": "AC-17",
+      "step": "业务步骤 4-6",
+      "redline": null,
+      "file": "propagator.py",
+      "summary": "低置信度中心视角整批单次暂停、人工微调后续跑并完成全视角扩散",
+      "verify_cmd": "uv run pytest tests/test_propagator.py::test_ac17_human_review_handoff_and_full_view_propagation",
+      "passes": true
+    },
+    {
+      "id": "AC-18",
+      "step": "业务步骤 7-8",
+      "redline": null,
+      "file": "qa_exporter.py",
+      "summary": "合格场景全视角黑白二值掩码完整导出并生成整批质检总报告",
+      "verify_cmd": "uv run pytest tests/test_qa_exporter.py::test_ac18_full_qualified_export_and_batch_qa_report",
+      "passes": true
+    }
+  ]
+}
